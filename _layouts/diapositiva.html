@@ -1,3 +1,21 @@
+{% assign total = site.data.diapositivas.size %}
+{% assign posicion = nil %}
+{% assign anterior = nil %}
+{% assign siguiente = nil %}
+{% for diapositiva in site.data.diapositivas %}
+  {% if diapositiva.id == page.id %}
+    {% assign posicion = forloop.index %}
+    {% unless forloop.first %}
+      {% assign indice_anterior = forloop.index0 | minus: 1 %}
+      {% assign anterior = site.data.diapositivas[indice_anterior] %}
+    {% endunless %}
+    {% unless forloop.last %}
+      {% assign indice_siguiente = forloop.index0 | plus: 1 %}
+      {% assign siguiente = site.data.diapositivas[indice_siguiente] %}
+    {% endunless %}
+    {% break %}
+  {% endif %}
+{% endfor %}
 <!doctype html>
 <html lang="es">
 <head>
@@ -12,15 +30,7 @@
   <main class="escenario" aria-label="Presentación">
     {{ content }}
   </main>
-  <nav class="controles" aria-label="Controles de la presentación">
-    <button class="navegacion" type="button" aria-label="Diapositiva anterior" title="Diapositiva anterior{% unless page.anterior %} (no disponible){% endunless %}" {% if page.anterior %}data-destino="{{ page.anterior | relative_url | escape }}"{% else %}disabled{% endif %}>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
-    </button>
-    <span class="contador" aria-label="Diapositiva 1 de 1">01 / 01</span>
-    <button class="navegacion" type="button" aria-label="Diapositiva siguiente" title="Diapositiva siguiente{% unless page.siguiente %} (no disponible){% endunless %}" {% if page.siguiente %}data-destino="{{ page.siguiente | relative_url | escape }}"{% else %}disabled{% endif %}>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-    </button>
-    <button class="pantalla-completa" type="button" aria-label="Pantalla completa" title="Pantalla completa" hidden></button>
-  </nav>
+  {% include controles.html lado="izquierda" %}
+  {% include controles.html lado="derecha" %}
 </body>
 </html>

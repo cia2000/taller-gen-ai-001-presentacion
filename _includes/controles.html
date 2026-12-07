@@ -1,0 +1,12 @@
+  <nav class="controles controles--{{ include.lado }}" aria-label="Controles de la presentación, lado {{ include.lado }}">
+    <button class="navegacion" type="button" aria-label="Diapositiva anterior" title="Diapositiva anterior{% unless anterior %} (no disponible){% endunless %}" {% if anterior %}data-destino="{{ anterior.url | relative_url | escape }}"{% else %}disabled{% endif %}>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+    {% if posicion %}
+      <span class="contador" aria-label="Diapositiva {{ posicion }} de {{ total }}">{% if posicion < 10 %}0{% endif %}{{ posicion }} / {% if total < 10 %}0{% endif %}{{ total }}</span>
+    {% endif %}
+    <button class="navegacion" type="button" aria-label="Diapositiva siguiente" title="Diapositiva siguiente{% unless siguiente %} (no disponible){% endunless %}" {% if siguiente %}data-destino="{{ siguiente.url | relative_url | escape }}"{% else %}disabled{% endif %}>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+    </button>
+    <button class="pantalla-completa" type="button" aria-label="Pantalla completa" title="Pantalla completa" hidden></button>
+  </nav>

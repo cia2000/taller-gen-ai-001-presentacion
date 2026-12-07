@@ -1,0 +1,33 @@
+<article class="diapositiva diapositiva--ecosistema" aria-labelledby="titulo-diapositiva">
+  <div class="ecosistema__texto">
+    <p class="etiqueta">{{ page.eyebrow | escape }}</p>
+    <h1 id="titulo-diapositiva">{{ page.title | escape }}</h1>
+    <div class="contenido__cuerpo">{{ include.body }}</div>
+  </div>
+  <figure class="ecosistema__figura">
+    <figcaption>Las piezas de un asistente de IA</figcaption>
+    <div class="ecosistema__mapa">
+      <div class="ecosistema__pieza ecosistema__pieza--principal">
+        <span class="ecosistema__icono" aria-hidden="true">◉</span>
+        <strong>Aplicación</strong>
+        <span>Interfaz</span>
+      </div>
+      <div class="ecosistema__pieza">
+        <span class="ecosistema__icono" aria-hidden="true">✦</span>
+        <strong>Modelo</strong>
+        <span>Genera respuestas</span>
+      </div>
+      <div class="ecosistema__pieza">
+        <span class="ecosistema__icono" aria-hidden="true">⇄</span>
+        <strong>Servicio</strong>
+        <span>Acceso al modelo</span>
+      </div>
+      <div class="ecosistema__pieza">
+        <span class="ecosistema__icono" aria-hidden="true">◇</span>
+        <strong>Herramientas</strong>
+        <span>Información y acciones</span>
+      </div>
+    </div>
+    <p>Componentes relacionados, con funciones diferentes.</p>
+  </figure>
+</article>

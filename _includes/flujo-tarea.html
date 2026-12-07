@@ -1,0 +1,26 @@
+<div class="flujo-tarea" role="img" aria-label="{% if include.tipo == 'respuesta' %}Documento de entrada, instrucción de resumir y respuesta textual con el resumen{% else %}Varios documentos de entrada, instrucción de elaborar un informe e informe para revisión como salida{% endif %}">
+  <div class="flujo-tarea__paso">
+    {% if include.tipo == 'respuesta' %}
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 3h12l6 6v20H7zM19 3v6h6M11 15h10M11 19h10M11 23h7"/></svg>
+      <span>Documento</span>
+    {% else %}
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M10 3h12l6 6v19H10zM22 3v6h6M14 15h10M14 19h10M14 23h7M6 7H4v22h19"/></svg>
+      <span>Documentos</span>
+    {% endif %}
+  </div>
+  <span class="flujo-tarea__flecha" aria-hidden="true">→</span>
+  <div class="flujo-tarea__paso">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M15 4l2.7 7.3L25 14l-7.3 2.7L15 24l-2.7-7.3L5 14l7.3-2.7zM24 20l.9 2.7L27.5 24l-2.6.9L24 27.5l-.9-2.6-2.6-.9 2.6-1.3z"/></svg>
+    <span>{% if include.tipo == 'respuesta' %}Resumir{% else %}Preparar informe{% endif %}</span>
+  </div>
+  <span class="flujo-tarea__flecha" aria-hidden="true">→</span>
+  <div class="flujo-tarea__paso">
+    {% if include.tipo == 'respuesta' %}
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 5h24v17H12l-6 5v-5H4zM9 11h14M9 16h10"/></svg>
+      <span>Respuesta textual</span>
+    {% else %}
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 3h12l6 6v20H7zM19 3v6h6M11 15h10M11 19h10M11 23h7"/></svg>
+      <span>Informe para revisar</span>
+    {% endif %}
+  </div>
+</div>

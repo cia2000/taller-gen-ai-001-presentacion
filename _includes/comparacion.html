@@ -1,0 +1,25 @@
+<article class="diapositiva diapositiva--comparacion" aria-labelledby="titulo-diapositiva">
+  <p class="etiqueta">{{ page.eyebrow | escape }}</p>
+  <h1 id="titulo-diapositiva">{{ page.title | escape }}</h1>
+  <p class="comparacion__introduccion">{{ page.introduccion | escape }}</p>
+  <div class="comparacion__columnas">
+    <section class="comparacion__columna">
+      <h2>{{ page.izquierda_titulo | escape }}</h2>
+      <p>{{ page.izquierda_texto | escape }}</p>
+      {% if page.id == 'de-responder-a-actuar' %}
+        {% include flujo-tarea.html tipo="respuesta" %}
+      {% endif %}
+    </section>
+    <section class="comparacion__columna comparacion__columna--destacada">
+      <h2>{{ page.derecha_titulo | escape }}</h2>
+      <p>{{ page.derecha_texto | escape }}</p>
+      {% if page.id == 'de-responder-a-actuar' %}
+        {% include flujo-tarea.html tipo="delegacion" %}
+      {% endif %}
+    </section>
+  </div>
+  {% if page.formula %}
+    <p class="comparacion__formula">{{ page.formula | escape }}</p>
+  {% endif %}
+  <p class="comparacion__conclusion">{{ page.conclusion | escape }}</p>
+</article>

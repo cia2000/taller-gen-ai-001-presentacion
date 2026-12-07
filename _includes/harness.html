@@ -1,0 +1,28 @@
+<article class="diapositiva diapositiva--harness" aria-labelledby="titulo-diapositiva">
+  <div class="harness__explicacion">
+    <p class="etiqueta">{{ page.eyebrow | escape }}</p>
+    <h1 id="titulo-diapositiva">{{ page.title | escape }}</h1>
+    <p>Es el conjunto de componentes que rodea al modelo y organiza la ejecución de un agente.</p>
+    <div class="harness__idea">
+      <strong>Modelo</strong> interpreta y propone.<br>
+      <strong>Harness</strong> organiza y coordina.
+    </div>
+  </div>
+  <figure class="harness__figura">
+    <figcaption>El entorno de trabajo del agente</figcaption>
+    <div class="harness__capa">
+      <span class="harness__nombre">HARNESS</span>
+      <div class="harness__modelo">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M15 4l2.7 7.3L25 14l-7.3 2.7L15 24l-2.7-7.3L5 14l7.3-2.7zM24 20l.9 2.7L27.5 24l-2.6.9L24 27.5l-.9-2.6-2.6-.9 2.6-1.3z"/></svg>
+        <strong>Modelo</strong>
+      </div>
+      <ul class="harness__funciones">
+        <li><strong>Contexto</strong><span>Prepara la información</span></li>
+        <li><strong>Herramientas</strong><span>Coordina su uso</span></li>
+        <li><strong>Estado</strong><span>Gestiona los resultados</span></li>
+        <li><strong>Controles</strong><span>Aplica permisos y límites</span></li>
+      </ul>
+    </div>
+    <p>El reparto de funciones depende de cada sistema.</p>
+  </figure>
+</article>

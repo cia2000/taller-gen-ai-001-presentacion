@@ -1,0 +1,13 @@
+<article class="diapositiva diapositiva--bucle" aria-labelledby="titulo-diapositiva">
+  <p class="etiqueta">{{ page.eyebrow | escape }}</p>
+  <h1 id="titulo-diapositiva">{{ page.title | escape }}</h1>
+  <p class="bucle__introduccion">Para alcanzar un objetivo, el agente puede repetir varios pasos:</p>
+  <ol class="bucle__pasos">
+    <li><span class="bucle__numero">01</span><strong>Propone la siguiente acción</strong><span>Decide qué paso puede ayudar a alcanzar el objetivo.</span></li>
+    <li><span class="bucle__numero">02</span><strong>Usa una o varias herramientas</strong><span>Por ejemplo, consulta un documento.</span></li>
+    <li><span class="bucle__numero">03</span><strong>Observa el resultado obtenido</strong><span>Incorpora la información obtenida al contexto.</span></li>
+    <li><span class="bucle__numero">04</span><strong>Decide cuál será el siguiente paso</strong><span>Decide si iniciar otro ciclo, preguntar al usuario o dar por concluido el trabajo.</span></li>
+  </ol>
+  <p class="bucle__retorno"><span aria-hidden="true">↻</span> Si necesita más información, puede iniciar otro ciclo.</p>
+  <p class="bucle__nota">El uso de herramientas y las acciones posibles dependen del entorno y de los permisos establecidos.</p>
+</article>

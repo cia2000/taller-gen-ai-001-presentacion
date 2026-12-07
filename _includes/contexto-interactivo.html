@@ -1,0 +1,48 @@
+<article class="diapositiva diapositiva--contexto" aria-labelledby="titulo-diapositiva">
+  <p class="etiqueta">{{ page.eyebrow | escape }}</p>
+  <h1 id="titulo-diapositiva">{{ page.title | escape }}</h1>
+  <p class="contexto__subtitulo">Avanza turno a turno para observar cómo crece la información de la conversación.</p>
+
+  <div class="simulacion" data-simulacion-contexto>
+    <div class="simulacion__principal">
+      <div class="simulacion__cabecera">
+        <div>
+          <p class="simulacion__etiqueta">CONVERSACIÓN</p>
+          <h2 data-turno-titulo>Turno 1 · Planteamos la tarea</h2>
+        </div>
+        <span class="simulacion__paso" data-turno-paso>01 / 03</span>
+      </div>
+      <div class="simulacion__mensajes" data-turno-mensajes aria-live="polite">
+        <p><strong>Contexto inicial:</strong> Información sobre una reunión, sus participantes y las notas tomadas.</p>
+        <p><strong>Petición:</strong> «Resume la reunión en cinco puntos».</p>
+        <p><strong>Respuesta:</strong> Resumen con las ideas principales.</p>
+      </div>
+      <div class="simulacion__botones" hidden>
+        <button type="button" class="simulacion__boton" data-paso-anterior>Turno anterior</button>
+        <button type="button" class="simulacion__boton simulacion__boton--principal" data-paso-siguiente>Siguiente turno</button>
+      </div>
+      <noscript><p class="simulacion__aviso">Activa JavaScript para avanzar por los tres turnos.</p></noscript>
+    </div>
+
+    <div class="simulacion__ventana">
+      <p class="simulacion__etiqueta">VENTANA DE CONTEXTO</p>
+      <div class="simulacion__medida">
+        <strong data-tokens>520 / 1.000</strong>
+        <span>tokens ilustrativos</span>
+      </div>
+      <div class="simulacion__barra" role="img" aria-label="520 de 1.000 tokens ocupados" data-barra>
+        <span class="segmento segmento--inicial" style="width: 32%"></span>
+        <span class="segmento segmento--peticion" style="width: 8%"></span>
+        <span class="segmento segmento--respuesta" style="width: 12%"></span>
+      </div>
+      <div class="simulacion__leyenda">
+        <span><i class="marca marca--inicial"></i>Contexto inicial</span>
+        <span><i class="marca marca--peticion"></i>Peticiones</span>
+        <span><i class="marca marca--respuesta"></i>Respuestas</span>
+      </div>
+      <p class="simulacion__estado" data-estado>El primer intercambio ocupa parte de la ventana.</p>
+      <p class="simulacion__nota">Esquema simplificado: los tamaños no representan el recuento real de estos textos.</p>
+    </div>
+  </div>
+  <p class="contexto__pie">El contexto disponible depende de la aplicación y del modelo. La respuesta generada también consume espacio.</p>
+</article>

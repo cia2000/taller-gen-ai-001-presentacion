@@ -1,0 +1,19 @@
+<article class="diapositiva diapositiva--video" aria-labelledby="titulo-diapositiva">
+  <div class="video__contenido">
+    <p class="etiqueta">{{ page.eyebrow | escape }}</p>
+    <h1 id="titulo-diapositiva">{{ page.title | escape }}</h1>
+    <div class="video__explicacion">{{ include.body }}</div>
+  </div>
+  <div class="video__recurso">
+    <div class="video__marco">
+      <iframe
+        src="https://www.youtube-nocookie.com/embed/{{ page.video_id | url_encode }}"
+        title="{{ page.video_titulo | escape }}"
+        loading="lazy"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen></iframe>
+    </div>
+    <p class="video__enlace"><a href="https://youtu.be/{{ page.video_id | url_encode }}" target="_blank" rel="noopener noreferrer">Abrir vídeo en YouTube</a></p>
+  </div>
+</article>

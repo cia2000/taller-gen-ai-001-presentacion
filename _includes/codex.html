@@ -1,0 +1,11 @@
+<article class="diapositiva diapositiva--codex" aria-labelledby="titulo-diapositiva">
+  <div class="codex__texto">
+    <p class="etiqueta">{{ page.eyebrow | escape }}</p>
+    <h1 id="titulo-diapositiva">{{ page.title | escape }}</h1>
+    <div class="contenido__cuerpo">{{ include.body }}</div>
+  </div>
+  <figure class="codex__figura">
+    <img src="{{ '/assets/imagenes/openai-blossom-blanco.svg' | relative_url }}" alt="Símbolo de OpenAI">
+    <figcaption>Codex es un producto de OpenAI.<br>El símbolo pertenece a OpenAI.</figcaption>
+  </figure>
+</article>
