@@ -1,0 +1,18 @@
+<article class="diapositiva diapositiva--portada" aria-labelledby="titulo-diapositiva">
+  <div class="portada__contenido">
+    <p class="etiqueta">{{ page.eyebrow | escape }}</p>
+    <h1 id="titulo-diapositiva">{{ page.title | escape }}</h1>
+    <p class="portada__subtitulo">{{ page.subtitle | escape }}</p>
+    <div class="recorrido" aria-label="Recorrido de la charla">
+      <span class="recorrido__etiqueta">EL RECORRIDO</span>
+      <p>{{ page.route | escape }}</p>
+    </div>
+  </div>
+  <div class="portada__grafico" aria-hidden="true">
+    <span class="orbita orbita--exterior"></span>
+    <span class="orbita orbita--interior"></span>
+    <span class="orbita__centro">IA</span>
+    <span class="orbita__punto orbita__punto--uno"></span>
+    <span class="orbita__punto orbita__punto--dos"></span>
+  </div>
+</article>

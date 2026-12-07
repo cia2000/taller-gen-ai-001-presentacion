@@ -1,0 +1,73 @@
+:root {
+  color-scheme: dark;
+  --md-sys-color-primary: #b7c4ff;
+  --md-sys-color-on-primary: #172e73;
+  --md-sys-color-secondary: #cbc3e8;
+  --md-sys-color-tertiary: #a4d5d0;
+  --md-sys-color-surface: #11131b;
+  --md-sys-color-surface-container: #1d202b;
+  --md-sys-color-on-surface: #e3e1ec;
+  --md-sys-color-on-surface-variant: #c5c6d4;
+  --md-sys-color-outline: #90919f;
+  --md-ref-typeface-plain: system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: var(--md-sys-color-surface);
+  color: var(--md-sys-color-on-surface);
+  font-family: var(--md-ref-typeface-plain);
+}
+
+.escenario { min-height: 100vh; display: grid; place-items: center; padding: 2rem 2rem 5rem; }
+.diapositiva {
+  position: relative;
+  width: min(100%, 88rem);
+  min-height: min(70vh, 49.5rem);
+  padding: clamp(2rem, 5vw, 5.5rem);
+  overflow: hidden;
+  border: 1px solid #444654;
+  border-radius: 2rem;
+  background: var(--md-sys-color-surface-container);
+}
+.diapositiva--portada { display: grid; grid-template-columns: 1.5fr 1fr; align-items: center; gap: 2rem; }
+.portada__contenido { position: relative; z-index: 1; }
+.etiqueta { margin: 0 0 1.5rem; color: var(--md-sys-color-tertiary); font-size: .8rem; font-weight: 700; letter-spacing: .16em; }
+h1 { max-width: 13ch; margin: 0; font-size: clamp(2.6rem, 6vw, 6rem); line-height: 1.04; letter-spacing: -.045em; }
+.portada__subtitulo { max-width: 40rem; margin: 1.7rem 0 0; color: var(--md-sys-color-on-surface-variant); font-size: clamp(1.1rem, 1.7vw, 1.6rem); line-height: 1.5; }
+.recorrido { margin-top: clamp(2.5rem, 6vw, 6rem); padding-left: 1.25rem; border-left: 3px solid var(--md-sys-color-primary); }
+.recorrido__etiqueta { color: var(--md-sys-color-primary); font-size: .7rem; font-weight: 700; letter-spacing: .13em; }
+.recorrido p { margin: .5rem 0 0; font-size: clamp(.95rem, 1.2vw, 1.2rem); line-height: 1.6; }
+.portada__grafico { position: relative; width: min(100%, 25rem); aspect-ratio: 1; justify-self: center; display: grid; place-items: center; }
+.orbita { position: absolute; border: 1px solid #747da5; border-radius: 50%; }
+.orbita--exterior { inset: 3%; }
+.orbita--interior { inset: 19%; border-color: #6870a0; }
+.orbita__centro { display: grid; place-items: center; width: 40%; aspect-ratio: 1; border-radius: 50%; background: #394678; color: #e0e5ff; font-size: clamp(2.5rem, 5vw, 4.5rem); font-weight: 700; }
+.orbita__punto { position: absolute; width: 1rem; aspect-ratio: 1; border-radius: 50%; background: var(--md-sys-color-tertiary); }
+.orbita__punto--uno { top: 16%; left: 17%; }
+.orbita__punto--dos { right: 3%; top: 48%; background: var(--md-sys-color-primary); }
+.contenido__cuerpo { max-width: 65rem; margin-top: 2rem; font-size: clamp(1.2rem, 2vw, 2rem); line-height: 1.5; }
+.controles { position: fixed; right: 2rem; bottom: 1rem; display: flex; align-items: center; gap: 1rem; }
+.contador { color: var(--md-sys-color-on-surface-variant); font-size: .8rem; letter-spacing: .1em; }
+.pantalla-completa, .navegacion { width: 40px; height: 40px; padding: 8px; border: 1px solid var(--md-sys-color-outline); border-radius: 999px; background: transparent; color: var(--md-sys-color-primary); cursor: pointer; }
+.pantalla-completa svg, .navegacion svg, .control-material svg { display: block; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.control-material { --md-outlined-button-leading-space: 9px; --md-outlined-button-trailing-space: 9px; }
+.navegacion:disabled { opacity: .38; cursor: default; }
+.pantalla-completa:focus-visible, .navegacion:focus-visible { outline: 3px solid var(--md-sys-color-tertiary); outline-offset: 3px; }
+
+@media (max-width: 700px) {
+  .escenario { padding: 1rem 1rem 5rem; }
+  .diapositiva--portada { grid-template-columns: 1fr; }
+  .portada__grafico { width: min(52%, 12rem); }
+  .recorrido { margin-top: 2.5rem; }
+}
+
+@media print {
+  body { color-adjust: exact; print-color-adjust: exact; }
+  .escenario { min-height: 0; padding: 0; }
+  .diapositiva { width: 100%; min-height: 90vh; border: 0; }
+  .controles { display: none; }
+}

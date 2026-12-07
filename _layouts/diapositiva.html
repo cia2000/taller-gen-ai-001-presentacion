@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11131b">
+  <title>{{ page.title | escape }}</title>
+  <link rel="stylesheet" href="{{ '/assets/css/presentacion.css' | relative_url }}">
+  <script type="module" src="{{ '/assets/js/presentacion.js' | relative_url }}"></script>
+</head>
+<body>
+  <main class="escenario" aria-label="Presentación">
+    {{ content }}
+  </main>
+  <nav class="controles" aria-label="Controles de la presentación">
+    <button class="navegacion" type="button" aria-label="Diapositiva anterior" title="Diapositiva anterior{% unless page.anterior %} (no disponible){% endunless %}" {% if page.anterior %}data-destino="{{ page.anterior | relative_url | escape }}"{% else %}disabled{% endif %}>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+    <span class="contador" aria-label="Diapositiva 1 de 1">01 / 01</span>
+    <button class="navegacion" type="button" aria-label="Diapositiva siguiente" title="Diapositiva siguiente{% unless page.siguiente %} (no disponible){% endunless %}" {% if page.siguiente %}data-destino="{{ page.siguiente | relative_url | escape }}"{% else %}disabled{% endif %}>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+    </button>
+    <button class="pantalla-completa" type="button" aria-label="Pantalla completa" title="Pantalla completa" hidden></button>
+  </nav>
+</body>
+</html>

@@ -1,0 +1,9 @@
+<article class="diapositiva diapositiva--contenido" aria-labelledby="titulo-diapositiva">
+  <div class="contenido__cabecera">
+    <p class="etiqueta">{{ page.eyebrow | escape }}</p>
+    <h1 id="titulo-diapositiva">{{ page.title | escape }}</h1>
+  </div>
+  <div class="contenido__cuerpo">
+    {{ include.body }}
+  </div>
+</article>
